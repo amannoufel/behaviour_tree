@@ -1,0 +1,45 @@
+<root BTCPP_format="4">
+    <BehaviorTree ID="MainTree">
+        <Sequence>
+            <!-- 1. Move towards the door of the room -->
+            <MoveTo target="Room_Door"/>
+
+            <!-- 2. Check if door is closed, if yes, open it -->
+            <Fallback>
+                <Inverter>
+                    <IsDoorClosed door_name="Room_Door"/>
+                </Inverter>
+                <OpenDoor door_name="Room_Door"/>
+            </Fallback>
+
+            <!-- 3. Enter the room -->
+            <EnterRoom/>
+
+            <!-- 4. Move towards the door of the fridge -->
+            <MoveTo target="Fridge_Door"/>
+
+            <!-- 5. Check if fridge door is closed, if yes, open it -->
+            <Fallback>
+                <Inverter>
+                    <IsDoorClosed door_name="Fridge_Door"/>
+                </Inverter>
+                <OpenDoor door_name="Fridge_Door"/>
+            </Fallback>
+
+            <!-- 6. Find the apple -->
+            <FindApple/>
+
+            <!-- 7. Pick the apple -->
+            <PickApple/>
+
+            <!-- 8. Close the door of the fridge -->
+            <CloseDoor door_name="Fridge_Door"/>
+
+            <!-- 9. Move towards door of the room -->
+            <MoveTo target="Room_Door"/>
+
+            <!-- 10. Exit the room -->
+            <ExitRoom/>
+        </Sequence>
+    </BehaviorTree>
+</root>
